@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Usuario</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+  <div class="form-container">
+    <div class="form-header">
+      <h1>Crear Cuenta</h1>
+      <p>Completa los datos para registrarte</p>
+    </div>
+
+    <% if (error) { %>
+      <div class="message error-message">
+        <p><%= error %></p>
+      </div>
+    <% } %>
+
+    <form action="/registro" method="POST" class="form">
+      <div class="form-group">
+        <label for="usuario">Usuario</label>
+        <input type="text" name="usuario" id="usuario" placeholder="Elige un nombre de usuario" required>
+      </div>
+
+      <div class="form-group">
+        <label for="correo">Correo Electrónico</label>
+        <input type="email" name="correo" id="correo" placeholder="ejemplo@correo.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="clave">Contraseña</label>
+        <input type="password" name="clave" id="clave" placeholder="Mínimo 4 caracteres" required>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmarClave">Confirmar Contraseña</label>
+        <input type="password" name="confirmarClave" id="confirmarClave" placeholder="Repite tu contraseña" required>
+      </div>
+
+      <button type="submit" class="submit-button">Registrarse</button>
+    </form>
+
+    <div class="form-footer">
+      <p>¿Ya tienes cuenta? <a href="/" class="register-link">Inicia sesión aquí</a></p>
+    </div>
+  </div>
+</body>
+</html>
